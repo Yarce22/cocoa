@@ -100,7 +100,7 @@ export const inicio = defineType({
     f({ name: 'historiaCita', title: 'Cita', type: 'frase', group: 'historia' }),
     f({ ...txt('historiaTexto', 'Texto'), group: 'historia' }),
     f({ ...str('historiaEnlace', 'Texto del enlace'), group: 'historia' }),
-    f({ ...foto('historiaFoto', 'Foto (se recorta con forma de gorro)'), group: 'historia' }),
+    f({ ...foto('historiaFoto', 'Foto (con la parte de arriba redondeada)'), group: 'historia' }),
     f({ ...titular('finalTitulo'), group: 'final' }),
     f({ ...txt('finalTexto', 'Texto'), group: 'final' }),
     f({ ...str('finalBoton', 'Botón'), group: 'final' }),
