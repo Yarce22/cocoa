@@ -181,7 +181,7 @@ button{font-family:inherit}
 .rail i{display:block;height:100%;width:100%;background:var(--tan);transform-origin:0 50%;transform:scaleX(.12)}
 
 .story{display:grid;gap:48px}
-.story .hatclip{height:min(118vw,640px);clip-path:url(#gorro)}
+.story .hatclip{height:min(118vw,640px);border-radius:999px 999px 20px 20px}
 .quote{margin:24px 0 26px;font-size:clamp(27px,6.6vw,44px);line-height:1.2;letter-spacing:-.01em}
 .story .lead{margin-bottom:28px;max-width:460px}
 
@@ -520,6 +520,7 @@ textarea.field{padding:18px 20px;min-height:190px;resize:vertical;font-size:19px
   .tile{margin-bottom:24px}
   .tile .ph{border-radius:28px}
   .tile .ph.r{border-radius:999px 999px 28px 28px}
+  .story .hatclip{border-radius:999px 999px 28px 28px}
   .t1{height:300px}.t2{height:400px}.t3{height:500px}
   .tmeta{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 6px 0}
   .tmeta b{font-size:20px}
