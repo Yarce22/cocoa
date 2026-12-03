@@ -5,6 +5,6 @@ import { getPage, getSettings } from '../lib/sanity';
 const p = (await getPage('reposteria')) ?? {};
 const s = (await getSettings()) ?? {};
 ---
-<Layout seo={p.seo} title="Repostería por encargo · Cocoa" description="Tortas, postres individuales, galletas y mesas de dulces horneados a mano en Pereira. Pedidos personalizados para tu celebración." mainClass="inner">
+<Layout seo={p.seo} title="Repostería por encargo · Cocoa" description="Tortas, postres, galletas y mesas de dulces horneados a mano en Pereira. Pedidos para Santa Rosa de Cabal, Armenia y Manizales." mainClass="inner">
 <PaginaServicios p={p} boton={s.botonCotizar} />
 </Layout>

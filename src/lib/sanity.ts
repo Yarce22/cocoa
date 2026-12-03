@@ -13,12 +13,12 @@ export interface Foto {
 export interface Linea { texto?: string; resaltado?: string }
 export interface Titular { lineas?: Linea[] }
 export interface Frase { texto?: string; resaltado?: string }
-export interface Seo { titulo?: string; descripcion?: string }
+export interface Seo { titulo?: string; descripcion?: string; imagen?: Foto }
 export interface TituloYTexto { titulo?: string; texto?: string }
 
 export interface Ajustes {
-  whatsapp?: string; whatsappVisible?: string; email?: string; ciudad?: string; ciudadCorta?: string; nota?: string;
-  instagram?: string; tiktok?: string; facebook?: string; usuarioRedes?: string;
+  whatsapp?: string; whatsappVisible?: string; email?: string; ciudad?: string; ciudadCorta?: string; nota?: string; zonas?: string[];
+  instagram?: string; imagenCompartir?: Foto; tiktok?: string; facebook?: string; usuarioRedes?: string;
   menuCatering?: string; menuReposteria?: string; menuGaleria?: string; menuNosotros?: string; menuInicio?: string;
   botonCotizar?: string; botonWhatsapp?: string;
   pieTitulo?: Titular; pieDescripcion?: string; pieExplora?: string; pieHablemos?: string; pieSiguenos?: string;

@@ -47,6 +47,7 @@ const ajustes = {
   email: 'hola@cocoa.com.co',
   ciudad: 'Pereira, Risaralda · Colombia',
   ciudadCorta: 'Pereira, Risaralda',
+  zonas: ['Pereira', 'Santa Rosa de Cabal', 'Armenia', 'Manizales'],
   nota: 'Pedidos con 5 días de anticipación',
   instagram: 'https://instagram.com/',
   tiktok: 'https://tiktok.com/',
@@ -145,7 +146,7 @@ const inicio = {
   finalTitulo: titular(['¿Tienes una fecha'], ['especial', 'en mente?']),
   finalTexto: 'Responde 7 preguntas rápidas y te escribimos por WhatsApp con una propuesta hecha para ti.',
   finalBoton: 'Empezar el quiz',
-  seo: seo('Cocoa · Pastelería & Catering en Pereira', 'Catering, repostería por encargo y chef privado en Pereira y el Eje Cafetero. Hecho a mano, servido con alma.'),
+  seo: seo('Cocoa · Pastelería & Catering en Pereira', 'Catering, repostería por encargo y chef privado en Pereira, Santa Rosa de Cabal, Armenia y Manizales. Hecho a mano, servido con alma.'),
 };
 
 /* ----------------------------------------------------------------- catering */
@@ -204,7 +205,7 @@ const catering = {
   finalTitulo: titular(['Armemos el menú de tu evento']),
   finalTexto: '7 preguntas, 2 minutos y te escribimos por WhatsApp.',
   finalBoton: 'Empezar el quiz',
-  seo: seo('Catering para eventos y chef privado · Cocoa', 'Catering para bodas, empresas y celebraciones en el Eje Cafetero: menú a la medida, montaje, meseros y loza. También chef privado en casa.'),
+  seo: seo('Catering para eventos y chef privado · Cocoa', 'Catering para bodas, empresas y celebraciones en Pereira, Armenia, Manizales y Santa Rosa de Cabal: menú a la medida, montaje y meseros.'),
 };
 
 /* --------------------------------------------------------------- repostería */
@@ -254,7 +255,7 @@ const reposteria = {
   finalTitulo: titular(['Pide tu postre a la medida']),
   finalTexto: 'Recomendamos pedir con al menos 5 días de anticipación.',
   finalBoton: 'Diseñar mi pedido',
-  seo: seo('Repostería por encargo · Cocoa', 'Tortas, postres individuales, galletas y mesas de dulces horneados a mano en Pereira. Pedidos personalizados para tu celebración.'),
+  seo: seo('Repostería por encargo · Cocoa', 'Tortas, postres, galletas y mesas de dulces horneados a mano en Pereira. Pedidos para Santa Rosa de Cabal, Armenia y Manizales.'),
 };
 
 /* ------------------------------------------------------------------ galería */

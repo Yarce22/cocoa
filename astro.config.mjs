@@ -4,9 +4,13 @@ import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import sanity from '@sanity/astro';
 
-const { PUBLIC_SANITY_PROJECT_ID, PUBLIC_SANITY_DATASET } = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), 'PUBLIC_');
+const { PUBLIC_SANITY_PROJECT_ID, PUBLIC_SANITY_DATASET, PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), 'PUBLIC_');
+// Canonical URLs, sitemap and Open Graph need the public domain; Vercel sets VERCEL_PROJECT_PRODUCTION_URL on every build.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const site = PUBLIC_SITE_URL || (productionHost ? `https://${productionHost}` : 'http://localhost:4321');
 
 export default defineConfig({
+  site,
   output: 'static',
   adapter: vercel(),
   trailingSlash: 'never',
