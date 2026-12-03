@@ -9,10 +9,10 @@ const s = (await getSettings()) ?? {};
 const favoritos = await getFavorites();
 const cinta = p.cinta ?? [];
 ---
-<Layout seo={p.seo} title="Cocoa · Pastelería & Catering en Pereira" description="Catering, repostería por encargo y chef privado en Pereira y el Eje Cafetero. Hecho a mano, servido con alma." bodyClass="home">
+<Layout seo={p.seo} title="Cocoa · Pastelería & Catering en Pereira" description="Catering, repostería por encargo y chef privado en Pereira, Santa Rosa de Cabal, Armenia y Manizales. Hecho a mano, servido con alma." bodyClass="home">
 <section class="hero" aria-labelledby="hero-title">
 <div class="hero-media" aria-hidden="true">
-{(p.portadaFotos ?? []).map((f, i) => <Foto class="hero-slide" image={f} w={1100} widths={[800, 1800]} sizes="100vw" alt="" fetchpriority={i === 0 ? 'high' : undefined} />)}
+{(p.portadaFotos ?? []).map((f, i) => <Foto class="hero-slide" image={f} w={1100} widths={[800, 1800]} sizes="100vw" fetchpriority={i === 0 ? 'high' : undefined} />)}
 </div>
 <div class="hero-shade"></div>
 <div class="specks" aria-hidden="true"></div>

@@ -73,6 +73,7 @@ export const seo = defineType({
   fields: [
     defineField({ name: 'titulo', title: 'Título en Google', type: 'string', validation: (r) => r.max(70).warning('Mejor menos de 70 letras.') }),
     defineField({ name: 'descripcion', title: 'Descripción en Google', type: 'text', rows: 3, validation: (r) => r.max(170).warning('Mejor menos de 170 letras.') }),
+    defineField({ name: 'imagen', title: 'Imagen al compartir', type: 'image', description: 'Se ve cuando alguien comparte el enlace por WhatsApp o redes. Mejor horizontal (1200 × 630). Si la dejas vacía se usa la de "Datos generales".' }),
   ],
 });
 

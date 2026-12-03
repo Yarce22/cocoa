@@ -5,6 +5,6 @@ import { getPage, getSettings } from '../lib/sanity';
 const p = (await getPage('catering')) ?? {};
 const s = (await getSettings()) ?? {};
 ---
-<Layout seo={p.seo} title="Catering para eventos y chef privado · Cocoa" description="Catering para bodas, empresas y celebraciones en el Eje Cafetero: menú a la medida, montaje, meseros y loza. También chef privado en casa." mainClass="inner">
+<Layout seo={p.seo} title="Catering para eventos y chef privado · Cocoa" description="Catering para bodas, empresas y celebraciones en Pereira, Armenia, Manizales y Santa Rosa de Cabal: menú a la medida, montaje y meseros." mainClass="inner">
 <PaginaServicios p={p} boton={s.botonCotizar} />
 </Layout>

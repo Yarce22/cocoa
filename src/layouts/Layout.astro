@@ -1,12 +1,33 @@
 ---
 import Titular from '../components/Titular.astro';
-import { getSettings, type Seo } from '../lib/sanity';
+import { getSettings, hasImage, jsonForScript, urlFor, type Seo } from '../lib/sanity';
 interface Props { title: string; description: string; seo?: Seo | null; bodyClass?: string; mainClass?: string; scripts?: string[] }
 const { seo, bodyClass, mainClass, scripts = [] } = Astro.props;
 const title = seo?.titulo || Astro.props.title;
 const description = seo?.descripcion || Astro.props.description;
 const s = (await getSettings()) ?? {};
 const wa = `https://wa.me/${s.whatsapp ?? ''}`;
+
+// Local SEO: service area shown in the footer and declared to Google in JSON-LD.
+const zonas = s.zonas?.length ? s.zonas : ['Pereira', 'Santa Rosa de Cabal', 'Armenia', 'Manizales'];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = hasImage(seo?.imagen) ? seo?.imagen : s.imagenCompartir;
+const ogImage = hasImage(shareImage) ? urlFor(shareImage, 1200, 630) : new URL('/assets/img/logos/logo-primary.png', Astro.site).href;
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  '@id': new URL('/#negocio', Astro.site).href,
+  name: 'Cocoa Pastelería & Catering',
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/assets/img/logos/isotype.png', Astro.site).href,
+  image: ogImage,
+  description: s.pieDescripcion || description,
+  telephone: s.whatsapp ? `+${s.whatsapp}` : undefined,
+  email: s.email || undefined,
+  address: { '@type': 'PostalAddress', addressLocality: 'Pereira', addressRegion: 'Risaralda', addressCountry: 'CO' },
+  areaServed: zonas.map((name) => ({ '@type': 'City', name })),
+  sameAs: [s.instagram, s.tiktok, s.facebook].filter(Boolean),
+};
 ---
 <!doctype html>
 <html lang="es-CO">
@@ -14,6 +35,17 @@ const wa = `https://wa.me/${s.whatsapp ?? ''}`;
 <meta charset="utf-8">
 <title>{title}</title>
 <meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cocoa Pastelería & Catering">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" href="/sitemap.xml">
+<script type="application/ld+json" set:html={jsonForScript(business)} />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3B2418">
 <link rel="icon" href="/assets/img/logos/isotype.svg" type="image/svg+xml">
@@ -94,6 +126,7 @@ const wa = `https://wa.me/${s.whatsapp ?? ''}`;
 <li><a href={wa}>WhatsApp {s.whatsappVisible}</a></li>
 {s.email && <li><a href={`mailto:${s.email}`}>{s.email}</a></li>}
 {s.ciudad && <li class="dim">{s.ciudad}</li>}
+<li class="dim">Atendemos en {zonas.slice(0, -1).join(', ')}{zonas.length > 1 ? ' y ' : ''}{zonas.at(-1)}</li>
 {s.nota && <li class="dim">{s.nota}</li>}
 </ul>
 </div>

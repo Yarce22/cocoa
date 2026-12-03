@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
     "migrate:galeria": "node --env-file=.env.local scripts/migrate-galeria.mjs",
-    "test": "node --test tests/seed-schema.test.mjs tests/no-secret-in-build.test.mjs tests/quiz.test.mjs"
+    "test": "node --test tests/seed-schema.test.mjs tests/no-secret-in-build.test.mjs tests/quiz.test.mjs tests/seo.test.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
